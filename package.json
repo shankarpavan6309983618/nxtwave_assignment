@@ -1,0 +1,18 @@
+{
+  "name": "nxtwave_assignment",
+  "version": "1.0.0",
+  "description": "This package contains templates, diagrams, scripts and step-by-step guides for completing the three tasks described in your assignment: - Task 1: Omnichannel Lead Nurturing Workflow (flowchart + export) - Task 2: Chatbot Setup with SwiftSell (bot flow JSON + instructions) - Task 3: Make (Integromat) Automation with Webform -> Google Sheets -> Email (form, webhook server, instructions)",
+  "main": "webhook_server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "nodemailer": "^7.0.11"
+  }
+}

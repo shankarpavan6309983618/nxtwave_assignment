@@ -1,0 +1,116 @@
+{
+  "botName": "NxtWave Webinar Qualifier Bot",
+  "description": "Lead qualification bot for Free Career Kickstarter Webinar",
+  "steps": [
+    {
+      "id": "welcome",
+      "type": "message",
+      "text": "Hi! \ud83d\udc4b I'm the NxtWave Webinar assistant. Can I know your name?"
+    },
+    {
+      "id": "ask_name",
+      "type": "input",
+      "field": "name"
+    },
+    {
+      "id": "ask_phone",
+      "type": "input",
+      "field": "phone",
+      "validation": "phone"
+    },
+    {
+      "id": "ask_email",
+      "type": "input",
+      "field": "email",
+      "validation": "email"
+    },
+    {
+      "id": "ask_role",
+      "type": "choice",
+      "field": "role",
+      "choices": [
+        "Student",
+        "Working Professional",
+        "Not interested",
+        "Maybe later"
+      ]
+    },
+    {
+      "id": "ask_background",
+      "type": "choice",
+      "field": "background",
+      "choices": [
+        "Tech",
+        "Non-Tech"
+      ]
+    },
+    {
+      "id": "ask_careerpath",
+      "type": "choice",
+      "field": "careerPath",
+      "choices": [
+        "Full Stack",
+        "Data Science",
+        "AI-ML",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "id": "ask_ready",
+      "type": "choice",
+      "field": "readyToStart",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "final_logic",
+      "type": "logic",
+      "rules": [
+        {
+          "if": {
+            "role": "Student",
+            "background": "Tech"
+          },
+          "reply": "Great! You\u2019re eligible for our Full Stack Fast-Track."
+        },
+        {
+          "if": {
+            "role": "Working Professional",
+            "background": "Non-Tech"
+          },
+          "reply": "Awesome! Many professionals like you have transitioned successfully."
+        },
+        {
+          "if": {
+            "role": "Not interested"
+          },
+          "reply": "No problem \u2014 thanks for your time. Have a great day!",
+          "exit": true
+        },
+        {
+          "if": {
+            "role": "Maybe later"
+          },
+          "reply": "Sure \u2014 I'll close this session. Feel free to come back anytime.",
+          "exit": true
+        }
+      ]
+    },
+    {
+      "id": "webhook",
+      "type": "webhook",
+      "onQualify": "send_json",
+      "url": "https://your-webhook.url/qualified_lead"
+    }
+  ],
+  "webhookPayloadExample": {
+    "name": "Rohit Reddy",
+    "email": "rohit@example.com",
+    "phone": "9876543210",
+    "status": "Hot Lead",
+    "careerPath": "Data Science",
+    "source": "Webinar Bot"
+  }
+}
